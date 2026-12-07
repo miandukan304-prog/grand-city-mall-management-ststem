@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand City Shopping Mall — Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8" fill="url(#gcBrandGrad)" />
+            <path d="M8 24V12L16 7L24 12V24" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M13 24V17H19V24" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 13H20" stroke="#0F172A" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="gcBrandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FBBF24" />
+                <stop offset="1" stop-color="#D97706" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Grand City</span>
+          <span class="brand-sub">Mall Management</span>
+        </div>
+        <button class="icon-btn sidebar-collapse-btn" id="sidebar-collapse-btn" title="Toggle sidebar" aria-label="Toggle sidebar">
+          <span data-icon="chevronLeft"></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Overview</div>
+          <button class="nav-item active" data-view="dashboard" title="Admin Dashboard" aria-label="Admin Dashboard">
+            <span class="nav-icon" data-icon="dashboard"></span>
+            <span class="nav-label">Admin Dashboard</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Leasing &amp; Finance</div>
+          <button class="nav-item" data-view="shops" title="Shop Management" aria-label="Shop Management">
+            <span class="nav-icon" data-icon="shop"></span>
+            <span class="nav-label">Shop Management</span>
+            <span class="nav-badge" id="badge-shops"></span>
+          </button>
+          <button class="nav-item" data-view="owners" title="Shop Owners" aria-label="Shop Owners">
+            <span class="nav-icon" data-icon="owners"></span>
+            <span class="nav-label">Shop Owners</span>
+          </button>
+          <button class="nav-item" data-view="rent" title="Rent Management" aria-label="Rent Management">
+            <span class="nav-icon" data-icon="rent"></span>
+            <span class="nav-label">Rent Management</span>
+          </button>
+          <button class="nav-item" data-view="payments" title="Payment Records" aria-label="Payment Records">
+            <span class="nav-icon" data-icon="payments"></span>
+            <span class="nav-label">Payment Records</span>
+            <span class="nav-badge badge-warning" id="badge-pending-payments"></span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Operations</div>
+          <button class="nav-item" data-view="staff" title="Staff Management" aria-label="Staff Management">
+            <span class="nav-icon" data-icon="staff"></span>
+            <span class="nav-label">Staff Management</span>
+          </button>
+          <button class="nav-item" data-view="parking" title="Parking Management" aria-label="Parking Management">
+            <span class="nav-icon" data-icon="parking"></span>
+            <span class="nav-label">Parking Management</span>
+          </button>
+          <button class="nav-item" data-view="maintenance" title="Maintenance" aria-label="Maintenance">
+            <span class="nav-icon" data-icon="maintenance"></span>
+            <span class="nav-label">Maintenance</span>
+            <span class="nav-badge badge-danger" id="badge-open-maintenance"></span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Engagement &amp; Analytics</div>
+          <button class="nav-item" data-view="customers" title="Customer Management" aria-label="Customer Management">
+            <span class="nav-icon" data-icon="customers"></span>
+            <span class="nav-label">Customer Management</span>
+          </button>
+          <button class="nav-item" data-view="reports" title="Reports & Analytics" aria-label="Reports & Analytics">
+            <span class="nav-icon" data-icon="reports"></span>
+            <span class="nav-label">Reports &amp; Analytics</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-action-btn" id="reset-demo-btn" title="Restore initial Grand City demo dataset">
+          <span data-icon="refresh"></span>
+          <span class="nav-label">Reset Demo Data</span>
+        </button>
+        <div class="sidebar-version">Grand City Portal v2.4</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="page-heading">
+            <h1 class="page-title" id="page-title">Admin Dashboard</h1>
+            <p class="page-subtitle" id="page-subtitle">Grand City Shopping Mall — Operations &amp; Financial Overview</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="global-search-wrap">
+            <span class="search-icon" data-icon="search"></span>
+            <input
+              type="search"
+              id="global-search-input"
+              class="global-search-input"
+              placeholder="Search shops, owners, staff, receipts..."
+              autocomplete="off"
+            />
+            <div class="global-search-results hidden" id="global-search-results"></div>
+          </div>
+
+          <div class="quick-add-wrap">
+            <button class="btn btn-primary btn-sm" id="quick-add-btn">
+              <span data-icon="plus"></span>
+              <span class="hide-sm">Quick Add</span>
+            </button>
+            <div class="dropdown-menu hidden" id="quick-add-menu">
+              <button class="dropdown-item" data-quick-action="shop"><span data-icon="shop"></span> Add New Shop</button>
+              <button class="dropdown-item" data-quick-action="owner"><span data-icon="owners"></span> Add Shop Owner</button>
+              <button class="dropdown-item" data-quick-action="payment"><span data-icon="payments"></span> Record Payment</button>
+              <button class="dropdown-item" data-quick-action="staff"><span data-icon="staff"></span> Add Staff Member</button>
+              <button class="dropdown-item" data-quick-action="maintenance"><span data-icon="maintenance"></span> Log Maintenance Ticket</button>
+              <button class="dropdown-item" data-quick-action="customer"><span data-icon="customers"></span> Add Customer Record</button>
+            </div>
+          </div>
+
+          <div class="notif-wrap">
+            <button class="icon-btn notif-btn" id="notif-btn" aria-label="Notifications">
+              <span data-icon="bell"></span>
+              <span class="notif-dot hidden" id="notif-dot"></span>
+            </button>
+            <div class="notif-popover hidden" id="notif-popover">
+              <div class="notif-header">
+                <span>Mall Alerts</span>
+                <span class="notif-count" id="notif-count">0</span>
+              </div>
+              <div class="notif-list" id="notif-list"></div>
+            </div>
+          </div>
+
+          <div class="admin-profile" title="Mall Administrator">
+            <div class="admin-avatar">GC</div>
+            <div class="admin-info hide-md">
+              <span class="admin-name">Mall Admin</span>
+              <span class="admin-role">Operations Director</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <main class="content-area" id="app-view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Modal</h2>
+        <button class="icon-btn modal-close-btn" id="modal-close-btn" aria-label="Close modal">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts (Classic order for zero-config file:// & HTTP compatibility) -->
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
