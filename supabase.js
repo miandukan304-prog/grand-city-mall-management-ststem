@@ -1,5 +1,5 @@
 (function () {
-  const SUPABASE_URL = 'https://vylcixbgcojgusfdrkdx.supabase';
+  const SUPABASE_URL = 'https://vylcixbgcojgusfdrkdx.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_7pn6wXWjpvSYGqqcINQw-A_PXo7aFTG';
 
   if (!window.supabase || !window.supabase.createClient) {
