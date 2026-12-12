@@ -68,10 +68,17 @@
     }
   }
 
-  function navigate(viewName) {
+ async function navigate(viewName) {
     if (!MallModules.views[viewName]) viewName = 'dashboard';
     currentView = viewName;
+if (viewName !== 'dashboard') {
+    const { data: { session } } = await window.mallSupabase.auth.getSession();
 
+    if (!session) {
+        window.location.href = 'login.html';
+        return;
+    }
+}
     document.querySelectorAll('.nav-item').forEach((btn) => {
       btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
     });
